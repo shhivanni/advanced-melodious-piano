@@ -47,7 +47,7 @@ To ensure maximum reliability against LLM hallucinations, this app utilizes a ro
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/advanced-melodious-piano.git
+   git clone https://github.com/shhivanni/advanced-melodious-piano.git
    cd advanced-melodious-piano
    ```
 
