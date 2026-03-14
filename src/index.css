@@ -1,0 +1,104 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Original Dark Theme Variables */
+  --bg-color: #1a1d22;
+  --piano-bg: #111317;
+  --key-white-bg: linear-gradient(to bottom, #f8f8f8, #d5d5d5);
+  --key-white-active-bg: linear-gradient(to bottom, #e0e0e0, #c8c8c8);
+  --key-black-bg: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+  --key-black-active-bg: linear-gradient(to bottom, #333, #111);
+  --key-border: #555;
+  --key-shadow: rgba(0, 0, 0, 0.3);
+  --text-color: #e0e0e0;
+  --sargam-color: #61dafb; /* Cyan */
+  --sargam-black-color: #88eeff; /* Lighter Cyan */
+  --key-char-color: #ff8c00; /* Dark Orange */
+  --active-glow: #61dafb;
+  --control-bg: #2a2f36;
+  --control-border: #444;
+  --error-color: #ff6b6b;
+}
+
+html.light {
+  /* Beautiful Light Theme Variables */
+  --bg-color: #f3f4f6;
+  --piano-bg: #ffffff;
+  --key-white-bg: linear-gradient(to bottom, #ffffff, #eaeaea);
+  --key-white-active-bg: linear-gradient(to bottom, #e0e0e0, #d0d0d0);
+  --key-black-bg: linear-gradient(to bottom, #222, #000);
+  --key-black-active-bg: linear-gradient(to bottom, #444, #222);
+  --key-border: #ccc;
+  --key-shadow: rgba(0, 0, 0, 0.15);
+  --text-color: #1f2937;
+  --sargam-color: #0284c7; /* Darker Cyan/Blue for readability */
+  --sargam-black-color: #38bdf8; 
+  --key-char-color: #ea580c; 
+  --active-glow: #0284c7;
+  --control-bg: #ffffff;
+  --control-border: #d1d5db;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Piano exact sizing from original */
+#piano-container {
+  width: 100%;
+  max-width: 1200px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background-color: var(--piano-bg);
+  border: 3px solid #000;
+  border-radius: 10px;
+  padding: 35px 15px 15px 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+#piano {
+  position: relative;
+  display: flex;
+  height: 280px;
+  width: fit-content;
+  margin: 0 auto;
+}
+.key {
+  cursor: pointer; position: relative; user-select: none;
+  border: 1px solid var(--key-border); border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 6px var(--key-shadow);
+  transition: background 0.08s ease, box-shadow 0.08s ease, transform 0.05s ease;
+  flex-shrink: 0;
+}
+.key:not(:last-child) { border-right: none; }
+.key.white { width: 55px; height: 100%; background: var(--key-white-bg); z-index: 1; }
+.key.white.active { background: var(--key-white-active-bg); transform: translateY(1px); box-shadow: 0 2px 3px var(--key-shadow), inset 0 0 5px rgba(0,0,0,0.2); }
+.key.white.pressed-by-key { box-shadow: 0 2px 3px var(--key-shadow), inset 0 0 10px var(--active-glow); }
+.key.black {
+  width: 32px; height: 60%; background: var(--key-black-bg); position: absolute; z-index: 2;
+  top: -1px; border-width: 1px 2px 5px; border-color: #666 #333 #111; border-radius: 0 0 4px 4px;
+  box-shadow: -1px 0 2px rgba(255,255,255,0.1) inset, 0 5px 5px rgba(0,0,0,0.4);
+}
+.key.black.active { background: var(--key-black-active-bg); transform: translateY(1px); box-shadow: -1px 0 1px rgba(255,255,255,0.05) inset, 0 2px 2px rgba(0,0,0,0.3); }
+.key.black.pressed-by-key { box-shadow: -1px 0 1px rgba(255,255,255,0.05) inset, 0 2px 2px rgba(0,0,0,0.3), 0 0 8px var(--active-glow); }
+.key .label { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #555; pointer-events: none; width: 100%; text-align: center; }
+.key.black .label { display: none; }
+.sargam { position: absolute; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: bold; pointer-events: none; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+.key.white .sargam { bottom: 42px; color: var(--sargam-color); }
+.key.black .sargam { top: 5px; color: var(--sargam-black-color); font-size: 11px; }
+.key-char {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  font-family: 'Consolas', 'Menlo', monospace; font-size: 12px; font-weight: bold;
+  color: var(--key-char-color); background-color: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px; border-radius: 3px; pointer-events: none; text-align: center;
+}
+.key.black .key-char { bottom: auto; top: 25px; font-size: 10px; }
+.key-char:empty { display: none; }
